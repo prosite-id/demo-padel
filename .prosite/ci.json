@@ -1,6 +1,6 @@
 {
   "commands": [
-    "npm ci",
-    "npm test"
+    "go vet ./...",
+    "go test ./..."
   ]
 }
