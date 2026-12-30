@@ -1,0 +1,84 @@
+// Logika murni katalog layanan (tanpa DOM) agar mudah diuji.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.EptspLayanan = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  function normalisasi(teks) {
+    return String(teks == null ? '' : teks).toLowerCase().trim();
+  }
+
+  // Menyaring berdasarkan kata kunci (nama, ringkasan, kategori) dan kategori persis.
+  function filterLayanan(daftar, opsi) {
+    var kata = normalisasi(opsi && opsi.kata);
+    var kategori = opsi && opsi.kategori ? opsi.kategori : '';
+    return daftar.filter(function (l) {
+      if (kategori && l.kategori !== kategori) return false;
+      if (!kata) return true;
+      return normalisasi(l.nama + ' ' + l.ringkas + ' ' + l.kategori).indexOf(kata) !== -1;
+    });
+  }
+
+  function cariLayanan(daftar, id) {
+    for (var i = 0; i < daftar.length; i++) {
+      if (daftar[i].id === id) return daftar[i];
+    }
+    return null;
+  }
+
+  // Layanan sekategori lebih dulu, lalu dilengkapi layanan lain sampai `jumlah`.
+  function layananTerkait(daftar, id, jumlah) {
+    var asal = cariLayanan(daftar, id);
+    var lain = daftar.filter(function (l) { return l.id !== id; });
+    if (!asal) return lain.slice(0, jumlah);
+    var sama = lain.filter(function (l) { return l.kategori === asal.kategori; });
+    var beda = lain.filter(function (l) { return l.kategori !== asal.kategori; });
+    return sama.concat(beda).slice(0, jumlah);
+  }
+
+  function formatEstimasi(est) {
+    if (!est) return 'Belum ditentukan';
+    if (est.max === 0) return 'Hari yang sama';
+    if (est.min === est.max) return est.max + ' hari kerja';
+    if (est.min === 0) return 'Maksimal ' + est.max + ' hari kerja';
+    return est.min + '–' + est.max + ' hari kerja';
+  }
+
+  // Membaca parameter dari query string, mis. "?q=izin&kategori=Surat".
+  function bacaQuery(search) {
+    var hasil = {};
+    String(search || '').replace(/^\?/, '').split('&').forEach(function (pasang) {
+      if (!pasang) return;
+      var i = pasang.indexOf('=');
+      var k = i === -1 ? pasang : pasang.slice(0, i);
+      var v = i === -1 ? '' : pasang.slice(i + 1);
+      try {
+        hasil[decodeURIComponent(k.replace(/\+/g, ' '))] = decodeURIComponent(v.replace(/\+/g, ' '));
+      } catch (e) {
+        // parameter rusak diabaikan
+      }
+    });
+    return hasil;
+  }
+
+  function buatQuery(params) {
+    var bagian = [];
+    Object.keys(params).forEach(function (k) {
+      if (params[k]) bagian.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    });
+    return bagian.length ? '?' + bagian.join('&') : '';
+  }
+
+  function urlDetail(id) {
+    return 'detail.html' + buatQuery({ id: id });
+  }
+
+  return {
+    filterLayanan: filterLayanan,
+    cariLayanan: cariLayanan,
+    layananTerkait: layananTerkait,
+    formatEstimasi: formatEstimasi,
+    bacaQuery: bacaQuery,
+    buatQuery: buatQuery,
+    urlDetail: urlDetail
+  };
+});

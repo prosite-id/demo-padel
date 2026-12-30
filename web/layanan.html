@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Layanan – EPTSP Sekolah</title>
+  <meta name="description" content="Daftar layanan administrasi sekolah beserta estimasi waktunya.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="daftar">
+  <header class="header">
+    <div class="pembungkus">
+      <a class="merek" href="index.html">EPTSP <span>Sekolah</span></a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="layanan.html" aria-current="page">Layanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bagian">
+    <div class="pembungkus">
+      <h1>Daftar Layanan</h1>
+      <p class="sub">Pilih layanan untuk melihat syarat dan estimasi waktunya.</p>
+
+      <div class="bar-cari">
+        <form id="form-cari" role="search">
+          <label for="cari" class="sr-only">Cari layanan</label>
+          <input id="cari" type="search" placeholder="Cari layanan…" autocomplete="off">
+        </form>
+        <div class="chips" id="filter-kategori" role="group" aria-label="Filter kategori"></div>
+      </div>
+
+      <p class="jumlah" id="jumlah" aria-live="polite"></p>
+      <div class="grid" id="grid-layanan">
+        <noscript><p>Aktifkan JavaScript untuk melihat daftar layanan.</p></noscript>
+      </div>
+      <div class="kosong" id="kosong" hidden>
+        <strong>Layanan tidak ditemukan.</strong>
+        <p class="sub">Coba kata kunci lain atau pilih kategori “Semua”.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="pembungkus">EPTSP Sekolah – Elektronik Pelayanan Terpadu Satu Pintu.</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layanan.js"></script>
+  <script src="js/halaman.js"></script>
+</body>
+</html>

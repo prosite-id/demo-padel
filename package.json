@@ -1,0 +1,8 @@
+{
+  "name": "eptsp-sekolah-web",
+  "private": true,
+  "description": "Tampilan web EPTSP Sekolah (statis, tanpa build)",
+  "scripts": {
+    "test": "node --test web/test/"
+  }
+}
