@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { KATEGORI, LAYANAN } = require('../js/data.js');
+const fs = require('node:fs');
+const path = require('node:path');
 const L = require('../js/layanan.js');
 
 test('data: id unik dan kategori valid', () => {
@@ -81,6 +83,35 @@ test('bacaQuery dan buatQuery', () => {
   assert.equal(L.buatQuery({ q: 'a b', kategori: 'Surat' }), '?q=a%20b&kategori=Surat');
   const id = 'a&b=c';
   assert.equal(L.bacaQuery(L.buatQuery({ id })).id, id);
+});
+
+test('filterLayanan: kata kunci majemuk, semua kata harus cocok dengan urutan bebas', () => {
+  assert.deepEqual(L.filterLayanan(LAYANAN, { kata: 'pindah surat' }).map((l) => l.id), ['surat-pindah-mutasi-siswa']);
+  assert.deepEqual(L.filterLayanan(LAYANAN, { kata: 'surat legalisir' }), []);
+  assert.equal(L.filterLayanan(LAYANAN, { kata: '   ' }).length, LAYANAN.length);
+});
+
+test('keadaanDaftar: membaca q dan kategori, kategori tak dikenal diabaikan', () => {
+  assert.deepEqual(L.keadaanDaftar('?q=izin&kategori=Perizinan', KATEGORI), { kata: 'izin', kategori: 'Perizinan' });
+  assert.deepEqual(L.keadaanDaftar('?kategori=Palsu', KATEGORI), { kata: '', kategori: '' });
+  assert.deepEqual(L.keadaanDaftar('', KATEGORI), { kata: '', kategori: '' });
+});
+
+test('urlDaftar: tanpa filter polos, dengan filter dapat dibaca kembali', () => {
+  assert.equal(L.urlDaftar({ kata: '', kategori: '' }), 'layanan.html');
+  const keadaan = { kata: 'surat pindah', kategori: 'Surat' };
+  const url = L.urlDaftar(keadaan);
+  assert.deepEqual(L.keadaanDaftar(url.slice('layanan.html'.length), KATEGORI), keadaan);
+});
+
+test('layanan.html: wadah yang diisi halaman.js ada dan skrip dimuat berurutan', () => {
+  const isi = fs.readFileSync(path.join(__dirname, '..', 'layanan.html'), 'utf8');
+  assert.ok(isi.includes('data-halaman="daftar"'));
+  for (const id of ['form-cari', 'cari', 'filter-kategori', 'jumlah', 'grid-layanan', 'kosong', 'atur-ulang']) {
+    assert.ok(isi.includes(`id="${id}"`), id);
+  }
+  const urut = ['js/layout.js', 'js/data.js', 'js/layanan.js', 'js/halaman.js'].map((s) => isi.indexOf(s));
+  assert.ok(urut.every((i) => i !== -1) && urut.every((i, n) => n === 0 || i > urut[n - 1]));
 });
 
 test('urlDetail menunjuk ke detail.html dan dapat dibaca kembali', () => {
