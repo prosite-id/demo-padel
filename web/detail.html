@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Detail Layanan – EPTSP Sekolah</title>
+  <meta name="description" content="Syarat, langkah proses, dan estimasi waktu layanan administrasi sekolah.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-halaman="detail">
@@ -15,18 +16,21 @@
   </div>
 
   <main class="pembungkus" id="konten">
-    <p class="remah"><a href="index.html">Beranda</a> / <a href="layanan.html">Layanan</a> / Detail</p>
+    <nav class="remah" aria-label="Remah roti">
+      <a href="index.html">Beranda</a> / <a href="layanan.html">Layanan</a> / <span id="d-remah" aria-current="page">Detail</span>
+    </nav>
 
     <div id="tidak-ada" class="kosong" hidden>
-      <strong>Layanan tidak ditemukan.</strong>
+      <h1 class="judul-kosong">Layanan tidak ditemukan.</h1>
       <p class="sub">Tautan mungkin salah atau layanan sudah tidak tersedia.</p>
       <a class="tombol tombol-utama" href="layanan.html">Lihat daftar layanan</a>
     </div>
 
     <div id="isi-detail" class="detail">
       <div>
-        <span class="lencana" id="d-kategori"></span>
+        <a class="lencana" id="d-kategori"></a>
         <h1 id="d-nama">Memuat…</h1>
+        <noscript><p>Aktifkan JavaScript untuk melihat detail layanan.</p></noscript>
         <p class="sub" id="d-ringkas"></p>
 
         <section class="panel">
@@ -53,7 +57,7 @@
       </aside>
     </div>
 
-    <section class="bagian" aria-labelledby="judul-terkait">
+    <section class="bagian" id="bagian-terkait" aria-labelledby="judul-terkait">
       <h2 id="judul-terkait">Layanan lainnya</h2>
       <div class="grid" id="d-terkait"></div>
     </section>

@@ -119,3 +119,42 @@ test('urlDetail menunjuk ke detail.html dan dapat dibaca kembali', () => {
   assert.equal(url, 'detail.html?id=pengaduan');
   assert.equal(L.cariLayanan(LAYANAN, L.bacaQuery(url.slice('detail.html'.length)).id).id, 'pengaduan');
 });
+
+test('tampilanDetail: id valid memberi layanan, judul, tautan kategori, dan layanan terkait', () => {
+  const t = L.tampilanDetail(LAYANAN, '?id=surat-pindah-mutasi-siswa');
+  assert.equal(t.ditemukan, true);
+  assert.equal(t.layanan.id, 'surat-pindah-mutasi-siswa');
+  assert.equal(t.judul, 'Surat Pindah / Mutasi Siswa – EPTSP Sekolah');
+  assert.equal(t.urlKategori, 'layanan.html?kategori=Surat');
+  assert.equal(t.terkait.length, 3);
+  assert.ok(t.terkait.every((l) => l.id !== t.layanan.id));
+});
+
+test('tampilanDetail: id kosong, tak dikenal, atau tanpa query -> tidak ditemukan', () => {
+  for (const search of ['', '?id=', '?id=xyz', '?q=surat']) {
+    const t = L.tampilanDetail(LAYANAN, search);
+    assert.equal(t.ditemukan, false, search);
+    assert.equal(t.layanan, null);
+    assert.deepEqual(t.terkait, []);
+    assert.equal(t.judul, 'Layanan tidak ditemukan – EPTSP Sekolah');
+  }
+});
+
+test('tampilanDetail: setiap tautan dari urlDetail membuka layanan yang sama', () => {
+  for (const l of LAYANAN) {
+    const url = L.urlDetail(l.id);
+    assert.equal(L.tampilanDetail(LAYANAN, url.slice('detail.html'.length)).layanan.id, l.id);
+  }
+});
+
+test('detail.html: wadah yang diisi halaman.js ada dan skrip dimuat berurutan', () => {
+  const isi = fs.readFileSync(path.join(__dirname, '..', 'detail.html'), 'utf8');
+  assert.ok(isi.includes('data-halaman="detail"'));
+  const ids = [
+    'tidak-ada', 'isi-detail', 'd-remah', 'd-kategori', 'd-nama', 'd-ringkas', 'd-deskripsi',
+    'd-syarat', 'd-langkah', 'd-estimasi', 'bagian-terkait', 'd-terkait'
+  ];
+  for (const id of ids) assert.ok(isi.includes(`id="${id}"`), id);
+  const urut = ['js/layout.js', 'js/data.js', 'js/layanan.js', 'js/halaman.js'].map((s) => isi.indexOf(s));
+  assert.ok(urut.every((i) => i !== -1) && urut.every((i, n) => n === 0 || i > urut[n - 1]));
+});
