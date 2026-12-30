@@ -49,11 +49,7 @@
     var input = document.getElementById('cari');
     var chips = document.getElementById('filter-kategori');
 
-    var q = L.bacaQuery(window.location.search);
-    var keadaan = {
-      kata: q.q || '',
-      kategori: D.KATEGORI.indexOf(q.kategori) !== -1 ? q.kategori : ''
-    };
+    var keadaan = L.keadaanDaftar(window.location.search, D.KATEGORI);
     input.value = keadaan.kata;
 
     function render() {
@@ -66,7 +62,7 @@
         c.setAttribute('aria-pressed', aktif ? 'true' : 'false');
       });
       if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', 'layanan.html' + L.buatQuery({ q: keadaan.kata, kategori: keadaan.kategori }));
+        window.history.replaceState(null, '', L.urlDaftar(keadaan));
       }
     }
 
@@ -86,6 +82,13 @@
       render();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
+    document.getElementById('atur-ulang').addEventListener('click', function () {
+      keadaan.kata = '';
+      keadaan.kategori = '';
+      input.value = '';
+      render();
+      input.focus();
+    });
     render();
   }
 

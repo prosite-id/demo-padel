@@ -8,14 +8,29 @@
   }
 
   // Menyaring berdasarkan kata kunci (nama, ringkasan, kategori) dan kategori persis.
+  // Kata kunci dipecah per kata: semua kata harus ada, urutannya bebas.
   function filterLayanan(daftar, opsi) {
-    var kata = normalisasi(opsi && opsi.kata);
+    var kata = normalisasi(opsi && opsi.kata).split(/\s+/).filter(Boolean);
     var kategori = opsi && opsi.kategori ? opsi.kategori : '';
     return daftar.filter(function (l) {
       if (kategori && l.kategori !== kategori) return false;
-      if (!kata) return true;
-      return normalisasi(l.nama + ' ' + l.ringkas + ' ' + l.kategori).indexOf(kata) !== -1;
+      var teks = normalisasi(l.nama + ' ' + l.ringkas + ' ' + l.kategori);
+      return kata.every(function (k) { return teks.indexOf(k) !== -1; });
     });
+  }
+
+  // Keadaan awal halaman Daftar dari query string; kategori yang tidak dikenal diabaikan.
+  function keadaanDaftar(search, kategori) {
+    var q = bacaQuery(search);
+    return {
+      kata: q.q || '',
+      kategori: kategori.indexOf(q.kategori) !== -1 ? q.kategori : ''
+    };
+  }
+
+  // Alamat halaman Daftar untuk keadaan tertentu, agar hasil pencarian bisa dibagikan.
+  function urlDaftar(keadaan) {
+    return 'layanan.html' + buatQuery({ q: keadaan.kata, kategori: keadaan.kategori });
   }
 
   function cariLayanan(daftar, id) {
@@ -50,7 +65,7 @@
         return {
           nama: k,
           jumlah: daftar.filter(function (l) { return l.kategori === k; }).length,
-          href: 'layanan.html' + buatQuery({ kategori: k })
+          href: urlDaftar({ kategori: k })
         };
       })
       .filter(function (k) { return k.jumlah > 0; });
@@ -95,6 +110,8 @@
 
   return {
     filterLayanan: filterLayanan,
+    keadaanDaftar: keadaanDaftar,
+    urlDaftar: urlDaftar,
     cariLayanan: cariLayanan,
     layananTerkait: layananTerkait,
     layananUnggulan: layananUnggulan,
