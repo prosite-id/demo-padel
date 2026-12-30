@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Layanan – EPTSP Sekolah</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="detail">
+  <header class="header">
+    <div class="pembungkus">
+      <a class="merek" href="index.html">EPTSP <span>Sekolah</span></a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="layanan.html" aria-current="page">Layanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pembungkus">
+    <p class="remah"><a href="index.html">Beranda</a> / <a href="layanan.html">Layanan</a> / Detail</p>
+
+    <div id="tidak-ada" class="kosong" hidden>
+      <strong>Layanan tidak ditemukan.</strong>
+      <p class="sub">Tautan mungkin salah atau layanan sudah tidak tersedia.</p>
+      <a class="tombol tombol-utama" href="layanan.html">Lihat daftar layanan</a>
+    </div>
+
+    <div id="isi-detail" class="detail">
+      <div>
+        <span class="lencana" id="d-kategori"></span>
+        <h1 id="d-nama">Memuat…</h1>
+        <p class="sub" id="d-ringkas"></p>
+
+        <section class="panel">
+          <h2>Tentang layanan</h2>
+          <p id="d-deskripsi"></p>
+        </section>
+        <section class="panel">
+          <h2>Syarat</h2>
+          <ul class="daftar-syarat" id="d-syarat"></ul>
+        </section>
+        <section class="panel">
+          <h2>Langkah proses</h2>
+          <ol class="daftar-syarat" id="d-langkah"></ol>
+        </section>
+      </div>
+
+      <aside class="panel ringkasan" aria-label="Ringkasan layanan">
+        <dl>
+          <dt>Estimasi waktu</dt>
+          <dd id="d-estimasi"></dd>
+        </dl>
+        <button class="tombol" type="button" disabled aria-describedby="catatan-ajukan">Ajukan layanan</button>
+        <p class="catatan" id="catatan-ajukan">Formulir pengajuan belum tersedia dan akan menyusul.</p>
+      </aside>
+    </div>
+
+    <section class="bagian" aria-labelledby="judul-terkait">
+      <h2 id="judul-terkait">Layanan lainnya</h2>
+      <div class="grid" id="d-terkait"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="pembungkus">EPTSP Sekolah – Elektronik Pelayanan Terpadu Satu Pintu.</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layanan.js"></script>
+  <script src="js/halaman.js"></script>
+</body>
+</html>

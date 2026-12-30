@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EPTSP Sekolah – Layanan administrasi sekolah satu pintu</title>
+  <meta name="description" content="Ajukan dan pantau layanan administrasi sekolah di satu tempat.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="beranda">
+  <header class="header">
+    <div class="pembungkus">
+      <a class="merek" href="index.html">EPTSP <span>Sekolah</span></a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html" aria-current="page">Beranda</a>
+        <a href="layanan.html">Layanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pembungkus">
+        <h1>Urus administrasi sekolah dari satu pintu.</h1>
+        <p>Pilih layanan, pelajari syaratnya, lalu ajukan tanpa antre. Semua jelas dan mudah dipantau.</p>
+        <form class="form-cari" action="layanan.html" method="get" role="search">
+          <label for="q" class="sr-only">Cari layanan</label>
+          <input id="q" name="q" type="search" placeholder="Cari layanan, mis. surat siswa aktif" autocomplete="off">
+          <button class="tombol" type="submit">Cari layanan</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <div class="pembungkus">
+        <div class="judul-baris">
+          <div>
+            <h2>Layanan unggulan</h2>
+            <p class="sub">Layanan yang paling sering diajukan.</p>
+          </div>
+          <a href="layanan.html">Lihat semua layanan →</a>
+        </div>
+        <div class="grid" id="layanan-populer">
+          <noscript><p>Aktifkan JavaScript atau buka <a href="layanan.html">daftar layanan</a>.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <div class="pembungkus">
+        <h2>Cari menurut kategori</h2>
+        <p class="sub">Pilih kategori untuk mempersempit daftar layanan.</p>
+        <div class="chips" id="daftar-kategori"></div>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <div class="pembungkus">
+        <h2>Bagaimana alurnya?</h2>
+        <p class="sub">Empat langkah sederhana dari pengajuan sampai hasil.</p>
+        <ol class="alur">
+          <li><strong>Pilih layanan</strong><span>Baca deskripsi dan syaratnya.</span></li>
+          <li><strong>Isi dan kirim</strong><span>Lengkapi formulir dan unggah berkas.</span></li>
+          <li><strong>Dapat nomor tiket</strong><span>Pantau status kapan saja.</span></li>
+          <li><strong>Terima hasil</strong><span>Unduh dokumen atau ambil di sekolah.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="pembungkus">EPTSP Sekolah – Elektronik Pelayanan Terpadu Satu Pintu.</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layanan.js"></script>
+  <script src="js/halaman.js"></script>
+</body>
+</html>
