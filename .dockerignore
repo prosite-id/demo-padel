@@ -1,0 +1,7 @@
+.git
+.prosite
+node_modules
+docs
+prototipe
+web/test
+.env
