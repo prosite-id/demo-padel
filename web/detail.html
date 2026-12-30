@@ -7,17 +7,14 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-halaman="detail">
-  <header class="header">
-    <div class="pembungkus">
-      <a class="merek" href="index.html">EPTSP <span>Sekolah</span></a>
-      <nav class="nav" aria-label="Navigasi utama">
-        <a href="index.html">Beranda</a>
-        <a href="layanan.html" aria-current="page">Layanan</a>
-      </nav>
-    </div>
-  </header>
+  <div id="header-situs">
+    <nav class="nav nav-cadangan" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="layanan.html" aria-current="page">Layanan</a>
+    </nav>
+  </div>
 
-  <main class="pembungkus">
+  <main class="pembungkus" id="konten">
     <p class="remah"><a href="index.html">Beranda</a> / <a href="layanan.html">Layanan</a> / Detail</p>
 
     <div id="tidak-ada" class="kosong" hidden>
@@ -62,10 +59,9 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="pembungkus">EPTSP Sekolah – Elektronik Pelayanan Terpadu Satu Pintu.</div>
-  </footer>
+  <div id="footer-situs"></div>
 
+  <script src="js/layout.js"></script>
   <script src="js/data.js"></script>
   <script src="js/layanan.js"></script>
   <script src="js/halaman.js"></script>

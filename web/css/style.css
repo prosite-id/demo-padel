@@ -36,6 +36,24 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .merek { font-weight: 800; font-size: 1.1rem; color: var(--teks); text-decoration: none; }
 .merek span { color: var(--warna-utama); }
 .nav { display: flex; gap: 0.25rem; }
+.nav-cadangan { padding: 0.75rem 1rem; background: var(--kartu); border-bottom: 1px solid var(--garis); }
+
+/* Tombol menu: hanya tampil di layar kecil, menu lipat di bawah header. */
+.tombol-menu {
+  font: inherit; font-weight: 700; padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--garis); background: var(--kartu); color: var(--teks);
+}
+.tombol-menu[aria-expanded='true'] { background: #eef2ff; border-color: var(--warna-utama); color: var(--warna-utama); }
+.header .pembungkus { flex-wrap: wrap; }
+.header .nav { display: none; flex-basis: 100%; flex-direction: column; padding-bottom: 0.75rem; }
+.header .nav.terbuka { display: flex; }
+
+/* Tautan lewati ke konten, hanya terlihat saat difokus keyboard. */
+.lewati {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 20; padding: 0.6rem 1rem; border-radius: 8px;
+  background: var(--warna-utama); color: #fff; font-weight: 700; text-decoration: none;
+}
+.lewati:focus { top: 0.5rem; }
 .nav a { padding: 0.5rem 0.9rem; border-radius: 999px; text-decoration: none; color: var(--teks-redup); font-weight: 600; }
 .nav a:hover { background: var(--latar); color: var(--teks); }
 .nav a[aria-current='page'] { background: #eef2ff; color: var(--warna-utama); }
@@ -129,6 +147,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* Footer */
 .footer { border-top: 1px solid var(--garis); padding: 1.5rem 0; color: var(--teks-redup); font-size: 0.9rem; background: var(--kartu); }
+.isi-footer { display: grid; gap: 1rem; }
+.isi-footer p { margin: 0.25rem 0 0; }
+.nav-footer { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-content: start; }
+.nav-footer a[aria-current='page'] { font-weight: 700; }
 
 [hidden] { display: none !important; }
 
@@ -137,6 +159,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .alur { grid-template-columns: repeat(2, 1fr); }
   .form-cari { flex-direction: row; }
   .form-cari input { flex: 1; }
+  .tombol-menu { display: none; }
+  .header .pembungkus { flex-wrap: nowrap; }
+  .header .nav { display: flex; flex-basis: auto; flex-direction: row; padding-bottom: 0; }
+  .isi-footer { grid-template-columns: 1fr auto; align-items: start; }
 }
 
 @media (min-width: 960px) {
