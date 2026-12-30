@@ -20,7 +20,7 @@ curl -i http://localhost:8080/health   # 200 ok
 
 Tanpa Docker: `go build -o eptsp . && PORT=8080 ./eptsp`.
 
-Server menutup koneksi dengan rapi (10 detik) saat menerima `SIGTERM`/`SIGINT`, sehingga aman untuk rilis bergulir.
+Saat menerima `SIGTERM`/`SIGINT`, server berhenti menerima koneksi baru dan menunggu permintaan yang sedang berjalan tuntas (paling lama 10 detik) sebelum proses keluar, sehingga aman untuk rilis bergulir. Semua jawaban (web, API, `/health`) membawa header keamanan, termasuk CSP yang hanya mengizinkan aset dari asal sendiri.
 
 ## Deployment
 

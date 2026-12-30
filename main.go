@@ -17,14 +17,18 @@ func healthHandler(w http.ResponseWriter, _ *http.Request) {
 }
 
 // newMux merakit semua rute server: health check, API katalog layanan, dan
-// halaman web statis pada "/".
-func newMux(k *Katalog) *http.ServeMux {
+// halaman web statis pada "/", seluruhnya dengan header keamanan.
+func newMux(k *Katalog) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", healthHandler)
 	daftarkanLayanan(mux, k)
+	// Rute /api/ tak dikenal dijawab JSON, bukan jatuh ke berkas statis.
+	mux.HandleFunc("GET /api/", func(w http.ResponseWriter, _ *http.Request) {
+		tulisGalat(w, http.StatusNotFound, "endpoint tidak ditemukan")
+	})
 	// "GET /" (bukan "/") agar metode lain ke /api/... tetap dijawab 405.
 	mux.Handle("GET /", handlerWeb())
-	return mux
+	return denganHeaderKeamanan(mux)
 }
 
 // alamatDengar menentukan alamat listen dari PORT (bawaan 8080).
@@ -53,17 +57,31 @@ func main() {
 	// kontainer mengirim SIGTERM saat rilis baru).
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
-	go func() {
-		<-ctx.Done()
-		sd, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-		defer cancel()
-		if err := srv.Shutdown(sd); err != nil {
-			log.Printf("shutdown: %v", err)
-		}
-	}()
 
 	log.Printf("EPTSP Sekolah mendengarkan di %s", srv.Addr)
-	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+	if err := jalankan(ctx, srv, jedaShutdown); err != nil {
 		log.Fatal(err)
 	}
+}
+
+const jedaShutdown = 10 * time.Second
+
+// jalankan melayani srv sampai ctx selesai, lalu menutupnya dengan
+// srv.Shutdown dan MENUNGGU sampai permintaan yang sedang berjalan tuntas
+// (paling lama jeda). ListenAndServe mengembalikan ErrServerClosed segera
+// setelah Shutdown dipanggil, jadi tanpa menunggu Shutdown kembali, proses
+// akan keluar sebelum drain selesai.
+func jalankan(ctx context.Context, srv *http.Server, jeda time.Duration) error {
+	selesai := make(chan error, 1)
+	go func() {
+		<-ctx.Done()
+		sd, cancel := context.WithTimeout(context.Background(), jeda)
+		defer cancel()
+		selesai <- srv.Shutdown(sd)
+	}()
+
+	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return <-selesai
 }
