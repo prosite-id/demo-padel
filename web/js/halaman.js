@@ -32,11 +32,11 @@
   }
 
   function beranda() {
-    isiGrid(document.getElementById('layanan-populer'), D.LAYANAN.slice(0, 3));
+    isiGrid(document.getElementById('layanan-populer'), L.layananUnggulan(D.LAYANAN, 3));
     var daftarKategori = document.getElementById('daftar-kategori');
-    D.KATEGORI.forEach(function (k) {
-      var a = el('a', 'chip', k);
-      a.href = 'layanan.html' + L.buatQuery({ kategori: k });
+    L.kategoriBeranda(D.LAYANAN, D.KATEGORI).forEach(function (k) {
+      var a = el('a', 'chip', k.nama + ' (' + k.jumlah + ')');
+      a.href = k.href;
       daftarKategori.appendChild(a);
     });
   }

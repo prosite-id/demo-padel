@@ -43,6 +43,25 @@ test('layananTerkait: sekategori lebih dulu, tanpa layanan itu sendiri', () => {
   assert.equal(L.layananTerkait(LAYANAN, 'tidak-ada', 2).length, 2);
 });
 
+test('layananUnggulan: yang bertanda lebih dulu, lalu dilengkapi sampai jumlah', () => {
+  const hasil = L.layananUnggulan(LAYANAN, 3);
+  assert.equal(hasil.length, 3);
+  assert.ok(hasil.every((l) => l.unggulan === true));
+  const daftar = [{ id: 'a' }, { id: 'b', unggulan: true }, { id: 'c' }];
+  assert.deepEqual(L.layananUnggulan(daftar, 2).map((l) => l.id), ['b', 'a']);
+  assert.deepEqual(L.layananUnggulan([], 3), []);
+});
+
+test('kategoriBeranda: jumlah per kategori, tautan terfilter, kategori kosong dilewati', () => {
+  const hasil = L.kategoriBeranda(LAYANAN, KATEGORI);
+  assert.equal(hasil.length, KATEGORI.length);
+  const surat = hasil.find((k) => k.nama === 'Surat');
+  assert.equal(surat.jumlah, LAYANAN.filter((l) => l.kategori === 'Surat').length);
+  assert.equal(surat.href, 'layanan.html?kategori=Surat');
+  assert.equal(L.bacaQuery(surat.href.slice('layanan.html'.length)).kategori, 'Surat');
+  assert.deepEqual(L.kategoriBeranda(LAYANAN, ['Surat', 'Tidak Ada']).map((k) => k.nama), ['Surat']);
+});
+
 test('formatEstimasi', () => {
   assert.equal(L.formatEstimasi({ min: 0, max: 0 }), 'Hari yang sama');
   assert.equal(L.formatEstimasi({ min: 2, max: 2 }), '2 hari kerja');
