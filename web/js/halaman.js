@@ -93,25 +93,31 @@
   }
 
   function detail() {
-    var id = L.bacaQuery(window.location.search).id;
-    var l = L.cariLayanan(D.LAYANAN, id);
+    var t = L.tampilanDetail(D.LAYANAN, window.location.search);
     var isi = document.getElementById('isi-detail');
     var tidakAda = document.getElementById('tidak-ada');
-    if (!l) {
+    var terkait = document.getElementById('bagian-terkait');
+    document.title = t.judul;
+    if (!t.ditemukan) {
       isi.hidden = true;
+      terkait.hidden = true;
       tidakAda.hidden = false;
-      document.title = 'Layanan tidak ditemukan – EPTSP Sekolah';
+      document.getElementById('d-remah').textContent = 'Tidak ditemukan';
       return;
     }
-    document.title = l.nama + ' – EPTSP Sekolah';
-    document.getElementById('d-kategori').textContent = l.kategori;
+    var l = t.layanan;
+    document.getElementById('d-remah').textContent = l.nama;
+    var kategori = document.getElementById('d-kategori');
+    kategori.textContent = l.kategori;
+    kategori.href = t.urlKategori;
     document.getElementById('d-nama').textContent = l.nama;
     document.getElementById('d-ringkas').textContent = l.ringkas;
     document.getElementById('d-estimasi').textContent = L.formatEstimasi(l.estimasi);
     document.getElementById('d-deskripsi').textContent = l.deskripsi;
     isiList(document.getElementById('d-syarat'), l.syarat);
     isiList(document.getElementById('d-langkah'), l.langkah);
-    isiGrid(document.getElementById('d-terkait'), L.layananTerkait(D.LAYANAN, l.id, 3));
+    isiGrid(document.getElementById('d-terkait'), t.terkait);
+    terkait.hidden = t.terkait.length === 0;
   }
 
   var halaman = document.body.getAttribute('data-halaman');

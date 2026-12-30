@@ -133,6 +133,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .kosong { text-align: center; padding: 2.5rem 1rem; background: var(--kartu); border: 1px dashed var(--garis); border-radius: var(--radius); }
 
 /* Detail */
+.kosong .judul-kosong { font-size: 1.25rem; margin: 0 0 0.5rem; }
+a.lencana { text-decoration: none; }
+a.lencana:hover { background: #e0e7ff; }
 .remah { font-size: 0.9rem; color: var(--teks-redup); margin: 1.5rem 0 1rem; }
 .detail { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
 .panel { background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--bayangan); }

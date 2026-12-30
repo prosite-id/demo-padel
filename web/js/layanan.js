@@ -50,6 +50,22 @@
     return sama.concat(beda).slice(0, jumlah);
   }
 
+  // Bahan tampilan halaman Detail dari query string (?id=…): layanan, judul tab,
+  // tautan kategori, dan layanan lain. Id kosong atau tak dikenal -> ditemukan: false.
+  function tampilanDetail(daftar, search) {
+    var l = cariLayanan(daftar, bacaQuery(search).id);
+    if (!l) {
+      return { ditemukan: false, layanan: null, judul: 'Layanan tidak ditemukan – EPTSP Sekolah', urlKategori: '', terkait: [] };
+    }
+    return {
+      ditemukan: true,
+      layanan: l,
+      judul: l.nama + ' – EPTSP Sekolah',
+      urlKategori: urlDaftar({ kategori: l.kategori }),
+      terkait: layananTerkait(daftar, l.id, 3)
+    };
+  }
+
   // Layanan bertanda `unggulan` lebih dulu, lalu dilengkapi layanan lain sampai `jumlah`.
   function layananUnggulan(daftar, jumlah) {
     var unggulan = daftar.filter(function (l) { return l.unggulan; });
@@ -114,6 +130,7 @@
     urlDaftar: urlDaftar,
     cariLayanan: cariLayanan,
     layananTerkait: layananTerkait,
+    tampilanDetail: tampilanDetail,
     layananUnggulan: layananUnggulan,
     kategoriBeranda: kategoriBeranda,
     formatEstimasi: formatEstimasi,
