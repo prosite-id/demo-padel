@@ -1,0 +1,8 @@
+{
+  "build": [
+    "mkdir -p .preview && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags '-s -w' -o .preview/server ."
+  ],
+  "start": "./.preview/server",
+  "port": 8080,
+  "healthPath": "/health"
+}
