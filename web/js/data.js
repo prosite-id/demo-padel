@@ -9,6 +9,7 @@
   var KATEGORI = ['Surat', 'Dokumen Akademik', 'Perizinan', 'Informasi dan Pengaduan'];
 
   // estimasi: rentang hari kerja. {min: 0, max: 0} berarti diproses pada hari yang sama.
+  // unggulan: true menampilkan layanan di Beranda (pilihan contoh, belum berdasar data pengajuan).
   var LAYANAN = [
     {
       id: 'surat-keterangan-siswa-aktif',
@@ -19,7 +20,8 @@
         'Dipakai untuk keperluan beasiswa, tunjangan orang tua, atau administrasi lain yang meminta bukti status siswa aktif.',
       syarat: ['Kartu pelajar atau NISN', 'Keperluan surat', 'Nama dan kelas siswa saat ini'],
       langkah: ['Isi formulir pengajuan', 'Petugas memeriksa data siswa', 'Surat diterbitkan dan diunduh atau diambil di sekolah'],
-      estimasi: { min: 1, max: 2 }
+      estimasi: { min: 1, max: 2 },
+      unggulan: true
     },
     {
       id: 'legalisir-ijazah-rapor',
@@ -30,7 +32,8 @@
         'Salinan ijazah atau rapor disahkan oleh sekolah. Cocok untuk pendaftaran kuliah, melamar kerja, atau pengurusan lain.',
       syarat: ['Pindaian ijazah atau rapor asli', 'Jumlah salinan yang dibutuhkan', 'Identitas pemohon (siswa atau alumni)'],
       langkah: ['Unggah pindaian dokumen asli', 'Petugas memverifikasi keaslian', 'Salinan dilegalisir, lalu diambil di sekolah'],
-      estimasi: { min: 2, max: 3 }
+      estimasi: { min: 2, max: 3 },
+      unggulan: true
     },
     {
       id: 'surat-pindah-mutasi-siswa',
@@ -52,7 +55,8 @@
         'Sampaikan alasan dan lampiran pendukung, misalnya surat dokter. Status izin dapat dipantau lewat nomor tiket.',
       syarat: ['Tanggal izin', 'Alasan izin', 'Lampiran pendukung bila ada'],
       langkah: ['Isi formulir izin', 'Petugas atau wali kelas memeriksa', 'Keputusan izin diberitahukan'],
-      estimasi: { min: 0, max: 1 }
+      estimasi: { min: 0, max: 1 },
+      unggulan: true
     },
     {
       id: 'permohonan-data',

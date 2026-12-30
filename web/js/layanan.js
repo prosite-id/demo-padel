@@ -35,6 +35,27 @@
     return sama.concat(beda).slice(0, jumlah);
   }
 
+  // Layanan bertanda `unggulan` lebih dulu, lalu dilengkapi layanan lain sampai `jumlah`.
+  function layananUnggulan(daftar, jumlah) {
+    var unggulan = daftar.filter(function (l) { return l.unggulan; });
+    var lain = daftar.filter(function (l) { return !l.unggulan; });
+    return unggulan.concat(lain).slice(0, jumlah);
+  }
+
+  // Kategori untuk Beranda: nama, jumlah layanan, dan tautan ke daftar yang tersaring.
+  // Kategori tanpa layanan dilewati agar tidak mengarah ke daftar kosong.
+  function kategoriBeranda(daftar, kategori) {
+    return kategori
+      .map(function (k) {
+        return {
+          nama: k,
+          jumlah: daftar.filter(function (l) { return l.kategori === k; }).length,
+          href: 'layanan.html' + buatQuery({ kategori: k })
+        };
+      })
+      .filter(function (k) { return k.jumlah > 0; });
+  }
+
   function formatEstimasi(est) {
     if (!est) return 'Belum ditentukan';
     if (est.max === 0) return 'Hari yang sama';
@@ -76,6 +97,8 @@
     filterLayanan: filterLayanan,
     cariLayanan: cariLayanan,
     layananTerkait: layananTerkait,
+    layananUnggulan: layananUnggulan,
+    kategoriBeranda: kategoriBeranda,
     formatEstimasi: formatEstimasi,
     bacaQuery: bacaQuery,
     buatQuery: buatQuery,

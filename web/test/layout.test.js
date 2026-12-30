@@ -25,6 +25,16 @@ test('MENU: setiap tautan menunjuk ke halaman yang ada', () => {
   }
 });
 
+test('Beranda: wadah yang diisi halaman.js ada dan skrip dimuat berurutan', () => {
+  const isi = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(isi.includes('data-halaman="beranda"'));
+  for (const id of ['layanan-populer', 'daftar-kategori']) {
+    assert.ok(isi.includes(`id="${id}"`), id);
+  }
+  const urut = ['js/layout.js', 'js/data.js', 'js/layanan.js', 'js/halaman.js'].map((s) => isi.indexOf(s));
+  assert.ok(urut.every((i) => i !== -1) && urut.every((i, n) => n === 0 || i > urut[n - 1]));
+});
+
 test('halaman memasang kerangka: placeholder, #konten, dan layout.js sebelum halaman.js', () => {
   for (const h of ['index.html', 'layanan.html', 'detail.html']) {
     const isi = fs.readFileSync(path.join(__dirname, '..', h), 'utf8');
